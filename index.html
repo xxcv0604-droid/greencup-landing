@@ -217,7 +217,7 @@
       <label for="email">이메일 <span class="req">*</span></label>
       <input id="email" name="email" type="email" autocomplete="email" placeholder="example@email.com" required>
       <label for="phone">전화번호 <span class="req">*</span></label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" pattern="[0-9\- ]{9,14}" required>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" pattern="01[0-9]-[0-9]{3,4}-[0-9]{4}" maxlength="13" title="010-1234-5678 형식으로 입력해 주세요" required>
       <label for="addr">배송 받을 주소 <span class="req">*</span></label>
       <input id="addr" name="addr" type="text" autocomplete="street-address" placeholder="택배 받으실 주소 (동·호수까지)" required>
       <label for="sns">SNS 수신 주소 <span class="req">*</span></label>
@@ -272,6 +272,11 @@
   // 폼 (서버 연결 전 데모 동작)
   const form=document.getElementById('form'), btn=document.getElementById('submit'), done=document.getElementById('done');
   const sync=()=>{btn.disabled=!(form.checkValidity()&&[...form.querySelectorAll('input[type=text],input[type=tel],input[type=email]')].every(i=>i.value.trim()))};
+  // 전화번호 자동 하이픈
+  document.getElementById('phone').addEventListener('input',e=>{
+    const d=e.target.value.replace(/\D/g,'').slice(0,11);
+    e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+  });
   form.addEventListener('input',sync); form.addEventListener('change',sync);
   form.addEventListener('submit',e=>{
     e.preventDefault(); sync(); if(btn.disabled)return;
